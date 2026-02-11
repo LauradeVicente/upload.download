@@ -1,0 +1,136 @@
+<mvc:View controllerName="fiori.upload.download.controller.main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Wizard id="fileUploadWizard"
+                complete=".onWizardComplete"
+                step=".onWizardStepActivate"
+                class="sapUiResponsiveMargin"
+                width="auto"
+                backgroundDesign="Transparent"
+                showNextButton="false">
+                
+                <!-- Paso 1: Cargar Fichero -->
+                <WizardStep id="step1"
+                    validated="true"
+                    title="{i18n>step1Title}"
+                    icon="sap-icon://upload">
+                    <form:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false">
+                        <form:content>
+                            <!-- FileUploader -->
+                            <Label text="{i18n>fileUploaderLabel}" required="true"/>
+                            <unified:FileUploader 
+                                id="fileUploader"
+                                name="fileUpload"
+                                placeholder="{i18n>fileUploaderPlaceholder}"
+                                tooltip="{i18n>fileUploaderTooltip}"
+                                change=".onFileChange"
+                                uploadComplete=".onUploadComplete"
+                                width="100%"
+                                buttonOnly="false"
+                                sendXHR="true"
+                                useMultipart="true"/>
+                            
+                            <!-- Botón Descargar Plantilla -->
+                            <Label text=" "/>
+                            <Button 
+                                id="downloadTemplateBtn"
+                                text="{i18n>downloadTemplateButton}"
+                                icon="sap-icon://download"
+                                press=".onDownloadTemplate"
+                                type="Emphasized"/>
+                        </form:content>
+                    </form:SimpleForm>
+                </WizardStep>
+                
+                <!-- Paso 2: Validación Usuario -->
+                <WizardStep id="step2"
+                    validated="false"
+                    title="{i18n>step2Title}"
+                    icon="sap-icon://employee">
+                    <VBox alignItems="Center" justifyContent="Center" class="sapUiMediumMargin">
+                        <BusyIndicator id="userValidationBusy" visible="false"/>
+                        <Title text="{i18n>step2Title}" level="H2" class="sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>userValidationText}" class="sapUiSmallMarginBottom"/>
+                        <MessageStrip 
+                            id="userValidationMessage"
+                            text="Validación de usuario pendiente"
+                            type="Information"
+                            showIcon="true"
+                            visible="false"
+                            class="sapUiMediumMarginTop"/>
+                    </VBox>
+                </WizardStep>
+                
+                <!-- Paso 3: Validación Sistema -->
+                <WizardStep id="step3"
+                    validated="false"
+                    title="{i18n>step3Title}"
+                    icon="sap-icon://system-exit">
+                    <VBox alignItems="Center" justifyContent="Center" class="sapUiMediumMargin">
+                        <BusyIndicator id="systemValidationBusy" visible="false"/>
+                        <Title text="{i18n>step3Title}" level="H2" class="sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>systemValidationText}" class="sapUiSmallMarginBottom"/>
+                        <MessageStrip 
+                            id="systemValidationMessage"
+                            text="Validación del sistema pendiente"
+                            type="Information"
+                            showIcon="true"
+                            visible="false"
+                            class="sapUiMediumMarginTop"/>
+                    </VBox>
+                </WizardStep>
+            </Wizard>
+        </content>
+        
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button 
+                    id="wizardCancelBtn"
+                    text="{i18n>cancel}"
+                    press=".onCancelWizard"/>
+                <Button 
+                    id="wizardBackBtn"
+                    text="{i18n>previousStep}"
+                    icon="sap-icon://nav-back"
+                    press=".onWizardBack"
+                    enabled="false"/>
+                <Button 
+                    id="wizardNextBtn"
+                    text="{i18n>nextStep}"
+                    icon="sap-icon://navigation-right-arrow"
+                    iconFirst="false"
+                    press=".onWizardNext"
+                    type="Emphasized"
+                    enabled="false"/>
+                <Button 
+                    id="wizardFinishBtn"
+                    text="{i18n>finish}"
+                    icon="sap-icon://accept"
+                    press=".onWizardFinish"
+                    type="Success"
+                    visible="false"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

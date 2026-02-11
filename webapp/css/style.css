@@ -1,0 +1,42 @@
+/* Enter your custom styles here */
+
+/* Estilos para wizard horizontal */
+.sapMWizard {
+    display: flex;
+    flex-direction: column;
+}
+
+.sapMWizardProgressNav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.sapMWizardProgressNavList {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 800px;
+}
+
+.sapMWizardStep {
+    width: 100%;
+}
+
+/* Hacer los pasos del wizard más prominentes horizontalmente */
+.sapMWizardProgressNavStep {
+    flex: 1;
+    margin: 0 0.5rem;
+}
+
+.sapMWizardProgressNavStepIcon {
+    margin-bottom: 0.5rem;
+}
+
+.sapMWizardProgressNavStepTitle {
+    text-align: center;
+    font-weight: bold;
+}
